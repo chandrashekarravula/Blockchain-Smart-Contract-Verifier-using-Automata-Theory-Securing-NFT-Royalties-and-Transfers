@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract InvalidRoyalty {
+
+    address public creator;
+    mapping(uint => address) public ownerOf;
+
+    constructor() {
+        creator = msg.sender;
+    }
+
+    function mint(uint tokenId) public {
+        ownerOf[tokenId] = msg.sender;
+    }
+
+    function transfer(uint tokenId, address to) public {
+        require(ownerOf[tokenId] == msg.sender, "Not owner");
+
+        ownerOf[tokenId] = to;
+
+        // Missing royalty payment
+    }
+}

@@ -1,0 +1,46 @@
+# Tasks
+
+- [✔] Setup frontend
+  - Description: Initialize React + Vite project and install dependencies.
+  - Status: Completed
+  - Files: `/frontend/`
+- [✔] Setup backend
+  - Description: Initialize Java Spring Boot project.
+  - Status: Completed
+  - Files: `/backend/`
+- [✔] Implement MetaMask login (frontend only)
+  - Description: Add Ethers.js to connect MetaMask for login only.
+  - Status: Completed
+  - Files: `/frontend/src/App.jsx` and related components
+- [✔] Build API connection
+  - Description: Connect React frontend to Spring Boot backend API `/api/verify`.
+  - Status: Completed
+  - Files: `/frontend/src/api/`
+- [✔] Implement parser
+  - Description: Parse Solidity smart contract to detect transfer, royalty, ownership logic.
+  - Status: Completed
+  - Files: `/backend/src/main/java/com/verifier/parser/Parser.java`
+- [✔] Implement FSM
+  - Description: Build Finite State Machine (Minted, Owned, Transferred states).
+  - Status: Completed
+  - Files: `/backend/src/main/java/com/verifier/fsm/FsmModule.java`
+- [✔] Implement LTL rules
+  - Description: Implement rules: Royalty (transfer -> royaltyPaid), Authorization (onlyOwner transfer), Reentrancy (no unsafe external calls).
+  - Status: Completed
+  - Files: `/backend/src/main/java/com/verifier/ltl/LtlVerifier.java`
+- [✔] Build verification engine
+  - Description: Compare parsed contract with FSM and LTL rules.
+  - Status: Completed
+  - Files: `/backend/src/main/java/com/verifier/engine/VerificationEngine.java`
+- [✔] Implement PDF generation
+  - Description: Use iText to generate PDF verification report.
+  - Status: Completed
+  - Files: `/backend/src/main/java/com/verifier/pdf/PdfGenerator.java`
+- [✔] Integrate system
+  - Description: Connect Controller to Engine and PDF Generator.
+  - Status: Completed
+  - Files: `/backend/src/main/java/com/verifier/controller/VerifyController.java`
+- [✔] Testing
+  - Description: Test with valid, invalid, and vulnerable contracts.
+  - Status: Completed
+  - Files: `/backend/src/test/java/com/verifier/`
